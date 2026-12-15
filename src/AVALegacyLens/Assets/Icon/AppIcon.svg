@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVALegacyLens's icon: a page of the old system's code (amber) under a lens (cyan) that shows what it does.
+       The AVA modernisation tools share the dark tile, amber for the old system and cyan for the new.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg for the smallest sizes):
+       run make-icons.sh beside it after changing it. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3446"/><stop offset="1" stop-color="#131923"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6cf8c"/><stop offset="1" stop-color="#e09f4c"/>
+    </linearGradient>
+    <clipPath id="glass"><circle cx="154" cy="146" r="44"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#panel)"/>
+  <rect x="10.5" y="10.5" width="235" height="235" rx="45.5" fill="none" stroke="#8fa3bf" stroke-opacity="0.55" stroke-width="5"/>
+  <!-- the old program: a page of code, its corner turned down -->
+  <path d="M40,40 H140 L172,72 V212 H40 Z" fill="url(#paper)"/>
+  <path d="M140,40 V72 H172 Z" fill="#b06a22"/>
+  <g fill="#7a4512">
+    <rect x="56" y="58"  width="60" height="11" rx="4"/>
+    <rect x="72" y="82"  width="70" height="11" rx="4"/>
+    <rect x="72" y="106" width="44" height="11" rx="4"/>
+    <rect x="88" y="130" width="54" height="11" rx="4"/>
+    <rect x="72" y="154" width="62" height="11" rx="4"/>
+    <rect x="56" y="178" width="40" height="11" rx="4"/>
+  </g>
+  <!-- the lens: what the code does, seen up close -->
+  <g clip-path="url(#glass)">
+    <circle cx="154" cy="146" r="44" fill="#0f3b4a"/>
+    <g fill="#6ad6ee">
+      <rect x="120" y="124" width="58" height="15" rx="6"/>
+      <rect x="132" y="153" width="46" height="15" rx="6"/>
+    </g>
+  </g>
+  <line x1="188" y1="180" x2="218" y2="210" stroke="#2a95b5" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="154" cy="146" r="44" fill="none" stroke="#6ad6ee" stroke-width="13"/>
+</svg>

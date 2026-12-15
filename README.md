@@ -19,8 +19,16 @@ See [AI: the chat and agents](#ai-the-chat-and-agents).
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[releases page](https://github.com/Harlock123/AVALegacyLens/releases). Unzip or untar and run `AVALegacyLens`
-(`AVALegacyLens.exe` on Windows); nothing else needs installing.
+[releases page](https://github.com/Harlock123/AVALegacyLens/releases). Unzip or untar, then:
+
+- **Windows:** run `AVALegacyLens.exe`.
+- **macOS:** open `AVALegacyLens.app` (drag it to Applications if you like). The builds aren't signed with a developer
+  certificate, so the first time, right-click it and choose Open (or `xattr -dr com.apple.quarantine AVALegacyLens.app`).
+- **Linux:** run `./AVALegacyLens`. To put it in the app launcher (Omarchy's included) with its icon, run
+  `./AVALegacyLens install-desktop` once; again if you move the program, and `./AVALegacyLens uninstall-desktop` takes
+  it out. It writes `~/.local/share/applications/avalegacylens.desktop` and the icon, and needs no root.
+
+Nothing else needs installing.
 
 ## What it reads
 
@@ -204,8 +212,16 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 dotnet build AVALegacyLens.slnx
 dotnet run --project src/AVALegacyLens [folder | file.lens]
 dotnet run --project src/AVALegacyLens -- --mcp --root samples/ClinicLegacy     # the MCP server on stdio
+dotnet run --project src/AVALegacyLens -- install-desktop                       # Linux: add it to the app launcher
 dotnet test AVALegacyLens.slnx
 ```
+
+**The icon** (AVALegacyLens's own): an old document, in amber, under a cyan magnifier, on the same dark tile and colours
+as AVADataMapper's. It is drawn in `src/AVALegacyLens/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, on a pixel grid for 16 to
+24 px); `make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's `ApplicationIcon`, and every window's icon
+by `App`'s style), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the app bundle's). The build puts the
+macOS program in `AVALegacyLens.app` with the icon and `packaging/macos/Info.plist`, on Linux like everything else: the
+SDK has already signed the program ad hoc, which is all Apple silicon asks.
 
 ## Testing
 

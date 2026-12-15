@@ -178,7 +178,7 @@ public sealed class HandoffTests
             }
             finally
             {
-                client.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(30));
+                Await(client.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(30)).ContinueWith(_ => true));
             }
         }
         finally
@@ -207,7 +207,7 @@ public sealed class HandoffTests
             }
             finally
             {
-                client.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(30));
+                Await(client.DisposeAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(30)).ContinueWith(_ => true));
             }
         }
         finally

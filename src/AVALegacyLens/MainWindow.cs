@@ -147,7 +147,7 @@ public sealed partial class MainWindow : Window
 
         AddHandler(DragDrop.DropEvent, (_, e) =>
         {
-            var path = e.Data.GetFiles()?.Select(f => f.TryGetLocalPath()).FirstOrDefault(p => p != null);
+            var path = e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).FirstOrDefault(p => p != null);
             if (path != null) _ = OpenAsync(path);
         });
         DragDrop.SetAllowDrop(this, true);

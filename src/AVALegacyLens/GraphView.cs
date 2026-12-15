@@ -14,7 +14,8 @@ namespace AVALegacyLens;
 /// </summary>
 public sealed class GraphView : Control
 {
-    public const double BoxWidth = 200, BoxHeight = 30, ColumnGap = 70, RowGap = 12, Margin = 24;
+    public const double BoxWidth = 200, BoxHeight = 30, ColumnGap = 70, RowGap = 12;
+    public new const double Margin = 24;
 
     private Neighbourhood? _graph;
     private readonly Dictionary<Placed, Rect> _boxes = [];

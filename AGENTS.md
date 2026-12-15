@@ -19,6 +19,7 @@ LENS_DUMP=/tmp/map.txt dotnet test --filter Dump      # every node and link of t
 LENS_SHOTS=/tmp/shots dotnet test --filter Screenshots # the README's pictures, headless
 LENS_TEST_MSSQL="Server=localhost,11435;User Id=sa;Password=…;TrustServerCertificate=True" dotnet test   # live SQL Server test
 dotnet run --project src/AVALegacyLens -- --mcp --root samples/ClinicLegacy        # the MCP server on stdio
+dotnet run --project src/AVALegacyLens -- install-desktop                          # Linux: add it to the app launcher
 LENS_LIVE_SERVER=http://localhost:11434 LENS_LIVE_MODEL=qwen3:1.7b dotnet test --filter LiveModelTests
 LENS_UIDESIGNER=…/AVAUIDesigner LENS_PARITYCHECK=…/AVAParityCheck dotnet test --filter HandoffTests   # the hand-offs open in the other apps
 ```
@@ -115,6 +116,12 @@ LENS_UIDESIGNER=…/AVAUIDesigner LENS_PARITYCHECK=…/AVAParityCheck dotnet tes
 - **VB6 files are Windows-1252 with CRLF** (`.gitattributes` keeps them byte for byte); read them through
   `SourceFiles.ReadText`.
 - **No real code or data in the repository.** The sample is invented; its config's passwords are made up for the tests.
+- **The icon** is drawn in `src/AVALegacyLens/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
+  run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
+  window gets the icon from a style in `App.cs`, so new windows and dialogs need nothing. On macOS the build puts
+  everything published in `AVALegacyLens.app/Contents/MacOS` with `packaging/macos/Info.plist` (no codesign step: the
+  SDK signs the apphost ad hoc, even on Linux); on Linux, `AVALegacyLens install-desktop` (`DesktopEntry.cs`, run by
+  `Program` before any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVALegacyLens`.
 
 ## Making a change
 
