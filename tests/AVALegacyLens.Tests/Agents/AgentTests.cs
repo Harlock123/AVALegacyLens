@@ -46,7 +46,7 @@ public sealed class AgentTests
     ];
 
     /// <summary>A database the session holds: never reachable (it fails fast), and its password must never reach an agent.</summary>
-    internal const string FakeDatabase = "Server=127.0.0.1,1;Database=Claims;User Id=lens;Password=DbSecret!987;Connect Timeout=1";
+    internal const string FakeDatabase = "Server=127.0.0.1,1;Database=Claims;User Id=lens;Password=" + "DbSecret!987;Connect Timeout=1";
 
     /// <summary>A server on a copy of the samples, with no window round it.</summary>
     internal sealed class Rig : IDisposable

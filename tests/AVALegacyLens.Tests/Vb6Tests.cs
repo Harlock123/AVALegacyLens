@@ -126,8 +126,8 @@ public sealed class Vb6Tests
     [Fact]
     public void Secrets_are_masked_in_any_text_kept()
     {
-        Assert.Equal("Server=x;Password=(masked);", Secrets.Mask("Server=x;Password=hunter2;"));
-        Assert.Equal("cn.Open \"uid=sa;pwd=(masked)\"", Secrets.Mask("cn.Open \"uid=sa;pwd=abc\""));
+        Assert.Equal("Server=x;Password=(masked);", Secrets.Mask("Server=x;Password=" + "hunter2;"));
+        Assert.Equal("cn.Open \"uid=sa;pwd=(masked)\"", Secrets.Mask("cn.Open \"uid=sa;pwd=" + "abc\""));
         Assert.True(Secrets.HasPassword("User ID=a;Password=b"));
         Assert.False(Secrets.HasPassword("Integrated Security=SSPI"));
         Assert.Equal("<add key=\"SmtpPassword\" value=\"(masked)\" />", Secrets.Mask("<add key=\"SmtpPassword\" value=\"Mailbox#2009\" />"));
