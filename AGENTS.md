@@ -118,9 +118,14 @@ LENS_UIDESIGNER=…/AVAUIDesigner LENS_PARITYCHECK=…/AVAParityCheck dotnet tes
 - **No real code or data in the repository.** The sample is invented; its config's passwords are made up for the tests.
 - **The icon** is drawn in `src/AVALegacyLens/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
   run `Assets/Icon/make-icons.sh` after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
-  window gets the icon from a style in `App.cs`, so new windows and dialogs need nothing. On macOS the build puts
-  everything published in `AVALegacyLens.app/Contents/MacOS` with `packaging/macos/Info.plist` (no codesign step: the
-  SDK signs the apphost ad hoc, even on Linux); on Linux, `AVALegacyLens install-desktop` (`DesktopEntry.cs`, run by
+  window gets the icon from a style in `App.cs`, so new windows and dialogs need nothing. The macOS builds are
+  made on a `macos-15` runner: `build.yml` puts the program in `AVALegacyLens.app/Contents/MacOS` with
+  `packaging/macos/Info.plist` (`__VERSION__` filled in from `Directory.Build.props`), seals the bundle with an ad hoc
+  `codesign`, and starts the arm64 one with `--version`. CI checks every Windows `.exe` embeds the icon
+  (`tools/check_exe_icon.py`) and every program is one self-extracting file (`tools/check_single_file.py`); keep both.
+  `--version`/`-v` prints `AVALegacyLens <version>` with no window. Tagged releases start their notes with
+  `packaging/release-install.md`; each build job attaches its own file to the release (no Actions artifacts: the
+  account's artifact storage is full). On Linux, `AVALegacyLens install-desktop` (`DesktopEntry.cs`, run by
   `Program` before any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVALegacyLens`.
 
 ## Making a change
